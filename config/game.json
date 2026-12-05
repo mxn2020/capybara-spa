@@ -1,0 +1,40 @@
+{
+  "moveSpeed": 620,
+  "fallSpeed": 440,
+  "fallGain": 7,
+  "fallCap": 880,
+  "spawnGap": 0.36,
+  "firstDelay": 0.55,
+  "minOverlap": 0.4,
+  "leanLimit": 40,
+  "baseWeight": 1.15,
+  "headWidth": 92,
+  "margin": 36,
+  "footRoom": 208,
+  "catchMax": 156,
+  "catchRatio": 0.22,
+  "reach": 0.82,
+  "kinds": {
+    "stone": {
+      "width": 74,
+      "height": 30,
+      "weight": 1.55,
+      "fill": "#8d8a84",
+      "mark": "#d4cfc6"
+    },
+    "towel": {
+      "width": 66,
+      "height": 24,
+      "weight": 0.5,
+      "fill": "#f2d2c4",
+      "mark": "#e7a08c"
+    },
+    "cucumber": {
+      "width": 44,
+      "height": 22,
+      "weight": 0.85,
+      "fill": "#3f8f4a",
+      "mark": "#d8f0a8"
+    }
+  }
+}

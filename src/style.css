@@ -1,0 +1,130 @@
+:root {
+  --brand-primary: #2f6f62;
+  --brand-on-primary: #ffffff;
+  --brand-accent: #e7b15a;
+  --brand-on-accent: #1c2418;
+  --brand-bg: #e7f6ef;
+  --brand-surface: #fffaf3;
+  --brand-text: #1c2418;
+  --brand-muted: #5d6b62;
+  --brand-border: #d5e4da;
+  --brand-success: #15803d;
+  --brand-warning: #73630a;
+  --brand-danger: #b61537;
+  --brand-font-body: Inter, "Helvetica Neue", Arial, sans-serif;
+  color: var(--brand-text);
+  font-family: var(--brand-font-body);
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+  touch-action: none;
+  background: var(--brand-bg);
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#view {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: ew-resize;
+  z-index: 0;
+}
+
+#top, #bar, #hint, #panel {
+  position: fixed;
+  z-index: 2;
+  pointer-events: none;
+}
+
+#top {
+  top: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px;
+  padding-top: calc(8px + env(safe-area-inset-top));
+}
+
+#top span, #bar button, #panel button {
+  pointer-events: auto;
+  min-height: 44px;
+  min-width: 44px;
+}
+
+#top span {
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+#bar {
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  gap: 8px;
+  padding: 8px;
+  padding-bottom: calc(8px + env(safe-area-inset-bottom));
+}
+
+button {
+  font: inherit;
+  color: var(--brand-on-primary);
+  background: var(--brand-primary);
+  border: 0;
+  border-radius: 12px;
+  padding: 8px 12px;
+  min-height: 44px;
+}
+
+#bar button { flex: 1; }
+
+button.alt { background: var(--brand-accent); color: var(--brand-on-accent); }
+button:disabled { opacity: 0.45; }
+
+#hint {
+  top: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: max-content;
+  max-width: calc(100% - 24px);
+  text-align: center;
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin: 0;
+  font-size: 13px;
+  color: var(--brand-muted);
+}
+
+#panel {
+  inset: 64px 12px 96px;
+  overflow: auto;
+  pointer-events: auto;
+  background: var(--brand-surface);
+  border: 1px solid var(--brand-border);
+  border-radius: 16px;
+  padding: 12px;
+  z-index: 3;
+}
+
+#panel[hidden] { display: none; }
+
+#panel h2 { margin: 0 0 8px; font-size: 18px; }
+#panel p { margin: 0 0 8px; color: var(--brand-muted); }
+#panel button { width: 100%; background: var(--brand-accent); color: var(--brand-on-accent); }
+
+.flash { outline: 2px solid var(--brand-danger); }

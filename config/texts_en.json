@@ -1,0 +1,12 @@
+{
+  "hint": "Catch stones, towels, and cucumbers. A miss or a hard lean ends the soak.",
+  "score": "Height",
+  "best": "Best",
+  "lean": "Lean",
+  "again": "Soak again",
+  "badCatch": "Missed the stack.",
+  "tooLean": "The stack leaned too far.",
+  "left": "Left",
+  "right": "Right",
+  "result": "Spa break"
+}
