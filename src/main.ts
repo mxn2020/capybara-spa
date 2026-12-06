@@ -1,6 +1,7 @@
 import { nullAds } from "./ads/nullAds";
 import { bootGame } from "./game/boot";
 import { localPlatform } from "./platform/localPlatform";
+import { bootTrack } from "./platform/track";
 import { flushSave, loadBest } from "./sim/save";
 import { mountHud } from "./ui/hud";
 
@@ -12,6 +13,7 @@ if (!(root instanceof HTMLElement)) {
 loadBest();
 const ads = nullAds();
 const platform = localPlatform();
+bootTrack();
 mountHud();
 const game = bootGame(root);
 

@@ -7,11 +7,16 @@
     <link rel="stylesheet" href="/src/style.css" />
   </head>
   <body>
-    <div id="view"></div>
-    <div id="top"></div>
-    <p id="hint"></p>
-    <div id="bar"></div>
-    <div id="panel" hidden></div>
+    <div id="app">
+      <header id="top"></header>
+      <p id="hint" hidden></p>
+      <div id="stage">
+        <div id="view"></div>
+        <div id="start" hidden></div>
+        <div id="panel" hidden></div>
+      </div>
+      <div id="bar"></div>
+    </div>
     <script type="module" src="/src/main.ts"></script>
   </body>
 </html>

@@ -1,3 +1,6 @@
 node_modules
 dist
+dist-cg
 .DS_Store
+.env
+.env.*
