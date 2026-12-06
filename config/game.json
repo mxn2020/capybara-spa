@@ -1,11 +1,11 @@
 {
   "moveSpeed": 620,
-  "fallSpeed": 440,
-  "fallGain": 7,
-  "fallCap": 880,
+  "fallSpeed": 320,
+  "fallGain": 3,
+  "fallCap": 480,
   "spawnGap": 0.36,
   "firstDelay": 0.55,
-  "minOverlap": 0.4,
+  "minOverlap": 0.3,
   "leanLimit": 40,
   "baseWeight": 1.15,
   "headWidth": 92,
@@ -13,7 +13,7 @@
   "footRoom": 208,
   "catchMax": 156,
   "catchRatio": 0.22,
-  "reach": 0.82,
+  "reach": 0.4,
   "kinds": {
     "stone": {
       "width": 74,
