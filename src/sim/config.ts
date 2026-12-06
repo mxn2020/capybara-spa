@@ -1,5 +1,5 @@
-import game from "../../config/game.json";
-import texts from "../../config/texts_en.json";
+import game from "../../config/game.json" with { type: "json" };
+import texts from "../../config/texts_en.json" with { type: "json" };
 
 export const config = {
   game,

@@ -1,12 +1,21 @@
 {
-  "hint": "Catch stones, towels, and cucumbers. A miss or a hard lean ends the soak.",
+  "title": "Capybara Spa Stack",
+  "hint": "Drag or use the arrow keys",
+  "step1": "Slide left and right under the falling items.",
+  "step2": "Catch each one on the stack. Landing near the middle keeps it steady.",
+  "step3": "Watch the Lean gauge: if it reaches the end, the stack topples.",
+  "start": "Start soaking",
   "score": "Height",
   "best": "Best",
   "lean": "Lean",
+  "leanTip": "Lean gauge: keep the dot near the middle",
   "again": "Soak again",
   "badCatch": "Missed the stack.",
   "tooLean": "The stack leaned too far.",
   "left": "Left",
   "right": "Right",
-  "result": "Spa break"
+  "result": "Spa break",
+  "newBest": "New best!",
+  "soundOn": "Sound on",
+  "soundOff": "Sound off"
 }

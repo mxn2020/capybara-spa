@@ -1,7 +1,10 @@
 import Phaser from "phaser";
 import { paintBackdrop, paintFall, paintStack } from "./draw";
 import { pads } from "../ui/pads";
-import { onRestart, paintHud } from "../ui/hud";
+import { flashHint, onRestart, onStart, paintHud } from "../ui/hud";
+import { holdAudio, sfx, unlockAudio } from "../audio/audio";
+import { track } from "../platform/analytics";
+import shell from "@geenius/shell";
 import { config } from "../sim/config";
 import { freshRun, headTop, resetRun } from "../sim/layout";
 import { stepRun } from "../sim/rules";
@@ -24,6 +27,11 @@ export class SpaScene extends Phaser.Scene {
   private keys: KeyMap | null = null;
   private aim: number | null = null;
   private restartHeld = false;
+  private waiting = true;
+  private zoom = 1;
+  private seen = 0;
+  private cleared = false;
+  paused = false;
   private enter: Phaser.Input.Keyboard.Key | null = null;
   private space: Phaser.Input.Keyboard.Key | null = null;
 
@@ -32,9 +40,8 @@ export class SpaScene extends Phaser.Scene {
   }
 
   create(): void {
-    const width = Math.max(1, this.scale.width);
-    const height = Math.max(1, this.scale.height);
-    this.state = freshRun(loadBest(), width, height);
+    const sw = Math.max(1, this.scale.width), sh = Math.max(1, this.scale.height), z = sw > sh ? Math.max(1, Math.min(1.8, sh / 560)) : 1;
+    this.state = freshRun(loadBest(), sw / z, sh / z);
     this.back = this.add.graphics();
     this.nest = this.add.container(0, 0);
     this.stackGfx = this.add.graphics();
@@ -42,9 +49,9 @@ export class SpaScene extends Phaser.Scene {
     this.world = this.add.graphics();
     this.bindKeys();
     this.bindPointer();
-    onRestart(() => {
-      resetRun(this.state);
-    });
+    onRestart(() => this.begin(true));
+    onStart(() => this.begin(false));
+    this.input.on("pointerdown", () => unlockAudio());
     this.scale.on("resize", () => {
       this.fit();
     });
@@ -54,21 +61,25 @@ export class SpaScene extends Phaser.Scene {
   update(time: number, delta: number): void {
     const dt = Math.min(0.05, delta / 1000);
     this.pollRestart();
-    if (!this.state.over && !document.hidden) {
+    if (!this.waiting && !this.paused && !this.state.over && !document.hidden) {
       stepRun(this.state, this.intent(), dt);
+      this.watch();
     }
+    holdAudio(this.paused || document.hidden);
     this.fit();
     paintBackdrop(this.back, this.state.width, this.state.height, time);
     paintFall(this.world, this.state);
     paintStack(this.stackGfx, this.state);
     this.nest.setPosition(this.state.x, headTop(this.state));
-    paintHud(this.state);
+    paintHud(this.state, this.waiting);
     noteBest(this.state.best);
   }
 
   private fit(): void {
-    const width = Math.max(1, this.scale.width);
-    const height = Math.max(1, this.scale.height);
+    const sw = Math.max(1, this.scale.width), sh = Math.max(1, this.scale.height);
+    this.zoom = sw > sh ? Math.max(1, Math.min(1.8, sh / 560)) : 1; // desktop: draw everything bigger, same rules
+    const cam = this.cameras.main; cam.setOrigin(0, 0); cam.setZoom(this.zoom);
+    const width = sw / this.zoom, height = sh / this.zoom;
     this.state.width = width;
     this.state.height = height;
     const margin = Math.min(config.game.margin, width * 0.2);
@@ -119,16 +130,15 @@ export class SpaScene extends Phaser.Scene {
 
   private bindPointer(): void {
     this.input.on("pointerdown", (pointer: Phaser.Input.Pointer) => {
+      if (this.waiting) return;
       if (this.state.over) {
-        resetRun(this.state);
-        this.aim = null;
         return;
       }
-      this.aim = pointer.x;
+      this.aim = pointer.worldX;
     });
     this.input.on("pointermove", (pointer: Phaser.Input.Pointer) => {
       if (pointer.isDown && !this.state.over) {
-        this.aim = pointer.x;
+        this.aim = pointer.worldX;
       }
     });
     const clear = (): void => {
@@ -142,9 +152,28 @@ export class SpaScene extends Phaser.Scene {
     const enterDown = this.enter ? this.enter.isDown : false;
     const spaceDown = this.space ? this.space.isDown : false;
     const down = enterDown || spaceDown;
-    if (this.state.over && down && !this.restartHeld) {
-      resetRun(this.state);
+    if (down && !this.restartHeld) {
+      if (this.waiting) this.begin(false);
+      else if (this.state.over) this.begin(true);
     }
     this.restartHeld = down;
+  }
+
+  /** Start the first run (from the card) or restart after a loss. */
+  private begin(again: boolean): void {
+    if (!this.waiting && !again) return;
+    this.waiting = false; this.aim = null; resetRun(this.state); this.seen = 0; this.cleared = false;
+    unlockAudio(); sfx.click(); flashHint(); shell.gameplay.start();
+    track("level_start", { level: 1, again });
+  }
+
+  /** Sounds and analytics for what just happened in the run. */
+  private watch(): void {
+    const st = this.state;
+    if (st.score > this.seen) { this.seen = st.score; sfx.catch(st.score); if (st.score === 10 && !this.cleared) { this.cleared = true; track("level_complete", { level: 1, height: st.score }); } }
+    if (st.over) {
+      sfx.fall(); shell.gameplay.stop(); track("level_fail", { level: 1, height: st.score, reason: st.missed ? "miss" : "lean" });
+      shell.milestone("best_height", st.best); track("best_height", { value: st.best });
+    }
   }
 }
